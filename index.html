@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti 💙</title>
+
+    <!-- FAVICON AZUL -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png" type="image/png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: black;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* CORAZÓN */
+        .heart {
+            width: 350px;
+            height: 350px;
+            background: #00aaff;
+            position: relative;
+            transform: rotate(45deg);
+            box-shadow: 0 0 60px rgba(0, 170, 255, 0.7);
+            animation: latir 1s infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #00aaff;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -175px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -175px;
+            top: 0;
+        }
+
+        /* LATIDO */
+        @keyframes latir {
+            0% { transform: rotate(45deg) scale(1); }
+            50% { transform: rotate(45deg) scale(1.08); }
+            100% { transform: rotate(45deg) scale(1); }
+        }
+
+        /* AURA */
+        .aura {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(0, 170, 255, 0.2);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: expandir 2s infinite;
+        }
+
+        @keyframes expandir {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        /* TEXTO */
+        .contenido {
+            position: absolute;
+            text-align: center;
+            color: white;
+            width: 60%;
+            max-width: 260px;
+            word-wrap: break-word;
+            transform: translateY(20px);
+        }
+
+        h1 {
+            font-size: 48px;
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        /* BOTÓN */
+        .btn {
+            position: absolute;
+            bottom: 20px;
+            background: #00aaff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .heart {
+                width: 250px;
+                height: 250px;
+            }
+
+            .heart::before,
+            .heart::after {
+                width: 250px;
+                height: 250px;
+            }
+
+            .heart::before { top: -125px; }
+            .heart::after { left: -125px; }
+
+            .contenido {
+                max-width: 200px;
+            }
+
+            h1 { font-size: 30px; }
+            h2 { font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="aura"></div>
+    <div class="heart"></div>
+
+    <div class="contenido">
+        <h1 id="texto1"></h1>
+        <h2 id="texto2"></h2>
+    </div>
+
+    <button class="btn" onclick="playMusic()">💙 Tocar música</button>
+
+    <!-- AUDIO -->
+    <audio id="music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function escribir(id, texto, velocidad) {
+            let i = 0;
+            function escribirLetra() {
+                if (i < texto.length) {
+                    document.getElementById(id).innerHTML += texto.charAt(i);
+                    i++;
+                    setTimeout(escribirLetra, velocidad);
+                }
+            }
+            escribirLetra();
+        }
+
+        escribir("texto1", "I LOVE YOU 💙", 80);
+        setTimeout(() => {
+            escribir("texto2", "Eres demasiado especial para mí eres mi todo 💙", 60);
+        }, 1500);
+
+        function playMusic() {
+            document.getElementById("music").play();
+        }
+    </script>
+
+</body>
+</html>
